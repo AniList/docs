@@ -10,7 +10,7 @@ The API is currently in a degraded state and is limited to **30 requests per min
 This is a temporary measure until the API is fully restored.
 :::
 
-The AniList API has a rate limit of 90 requests per minute.
+The AniList API has a rate limit of 90 requests per minute. More complex queries may consume more of your rate limit than a single simple request.
 
 When you make a request to the AniList API, you will recieve `X-RateLimit-Limit` and `X-RateLimit-Remaining` headers in the response.
 
@@ -52,7 +52,19 @@ Along with the `429` error code, you will recieve a GraphQL error message:
 
 ## Burst Limiting
 
-On top of the above rate limiting, we also have a burst limiter. This limiter is designed to stop you from hammering the API with too many requests in a very short period of time.
+On top of the above rate limiting, we also have a burst limiter. This limiter is designed to stop you from hammering the API with too many requests in a very short period of time. Always respect the `Retry-After` header whenever you receive a `429` response.
+
+## Automated Blocking and Appeals
+
+Clients that persistently ignore `429` responses and `Retry-After` headers, or otherwise abuse API capacity, may be automatically blocked.
+
+If your IP was blocked and you have updated your client to respect rate limits and `Retry-After` headers, you can request an unban by emailing contact@anilist.co with the following information:
+
+Title: API Block Appeal {Your Application Name}
+
+* The blocked IP address
+* A short description of your application (including its User-Agent)
+* What you changed to respect rate limits and backoff headers
 
 ## Rate Limit Raise
 
